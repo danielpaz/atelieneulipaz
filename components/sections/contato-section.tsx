@@ -48,6 +48,19 @@ export default function ContatoSection() {
 
             {/* Contact info cards */}
             <div className="space-y-4">
+              <div className="flex items-center gap-4 p-4 bg-white rounded-lg shadow-[var(--shadow-sm)]">
+                <div className="w-12 h-12 rounded-full bg-[#1E2D40]/10 flex items-center justify-center text-[#1E2D40]">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-sans text-sm font-bold text-navy">Ateliê</p>
+                  <p className="text-muted-foreground text-sm font-sans">Divinópolis – MG · atendemos todo o Brasil</p>
+                </div>
+              </div>
+
               <a
                 href="https://wa.me/5537999891331"
                 target="_blank"

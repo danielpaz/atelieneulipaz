@@ -8,6 +8,11 @@ import PublicoSection from '@/components/sections/publico-section'
 import ContatoSection from '@/components/sections/contato-section'
 import FooterSection from '@/components/sections/footer-section'
 import WhatsAppButton from '@/components/whatsapp-button'
+import SiteHeader from '@/components/site-header'
+import ComoFuncionaSection from '@/components/sections/como-funciona-section'
+import FaqSection from '@/components/sections/faq-section'
+import { perguntas } from '@/lib/faq'
+import { projetos, slugDe } from '@/lib/projetos'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,11 +30,8 @@ const jsonLd = {
       priceRange: '$$',
       address: {
         '@type': 'PostalAddress',
+        addressLocality: 'Divinópolis',
         addressRegion: 'MG',
-        addressCountry: 'BR',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
         addressCountry: 'BR',
       },
       areaServed: {
@@ -125,6 +127,26 @@ const jsonLd = {
       description: 'Restauração e conservação de imagens sacras católicas com mais de 20 anos de experiência.',
       inLanguage: 'pt-BR',
     },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://neulipaz.com.br/#duvidas',
+      mainEntity: perguntas.map((q) => ({
+        '@type': 'Question',
+        name: q.p,
+        acceptedAnswer: { '@type': 'Answer', text: q.r },
+      })),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://neulipaz.com.br/#galeria',
+      name: 'Portfólio de restaurações do Ateliê Neuli Paz',
+      itemListElement: projetos.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://neulipaz.com.br/trabalhos/${slugDe(p)}`,
+        name: `${p.nome} (${p.ano})`,
+      })),
+    },
   ],
 }
 
@@ -135,6 +157,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SiteHeader />
       <main className="min-h-screen bg-warm-white">
         <HeroSection />
         <SobreSection />
@@ -142,7 +165,9 @@ export default function Home() {
         <CitacaoSection />
         <ServicosSection />
         <GaleriaSection />
+        <ComoFuncionaSection />
         <PublicoSection />
+        <FaqSection />
         <ContatoSection />
         <FooterSection />
         <WhatsAppButton />

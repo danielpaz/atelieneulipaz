@@ -1,8 +1,16 @@
 import { MetadataRoute } from 'next'
+import { projetos, slugDe } from '@/lib/projetos'
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = 'https://neulipaz.com.br'
+
+  const trabalhos: MetadataRoute.Sitemap = projetos.map((p) => ({
+    url: `${siteUrl}/trabalhos/${slugDe(p)}`,
+    changeFrequency: 'yearly',
+    priority: 0.6,
+    images: [`${siteUrl}${p.antes}`, `${siteUrl}${p.depois}`],
+  }))
 
   return [
     {
@@ -11,35 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    {
-      url: `${siteUrl}/#sobre`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/#artista`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/#servicos`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/#galeria`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/#contato`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    ...trabalhos,
   ]
 }

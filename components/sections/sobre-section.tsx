@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Image from 'next/image'
+import { projetos } from '@/lib/projetos'
 
 export default function SobreSection() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 })
@@ -20,8 +21,8 @@ export default function SobreSection() {
           >
             <div className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-xl">
               <Image
-                src="/gallery/imagem-completa.jpeg"
-                alt="Imagem sacra completa restaurada pelo Ateliê Neuli Paz"
+                src="/sobre-acervo.jpg"
+                alt="Nossa Senhora da Rosa Mística, Nossa Senhora de Lourdes e Nossa Senhora Desatadora dos Nós restauradas pelo Ateliê Neuli Paz"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -50,7 +51,7 @@ export default function SobreSection() {
               Cada peça que chega ao ateliê traz uma história que nenhum documento registrou. Com técnica apurada e olhar de historiadora, estudamos a iconografia original antes de tocar na imagem. Com a paciência de quem sabe que o sagrado não aceita pressa, devolvemos cor, forma e dignidade ao que o tempo quis apagar — com uma reverência silenciosa, quase litúrgica, em que cada fissura é fechada como quem fecha uma ferida.
             </p>
             <p className="text-muted-foreground font-sans leading-relaxed mb-6">
-              Atendemos igrejas, santuários, paróquias e colecionadores particulares em todo o território nacional,
+              De Divinópolis, em Minas Gerais, atendemos igrejas, santuários, paróquias e colecionadores particulares em todo o território nacional,
               sempre com compromisso, transparência e excelência artística.
             </p>
 
@@ -67,13 +68,13 @@ export default function SobreSection() {
               </div>
               <div className="w-px h-12 bg-border" />
               <div className="text-center">
-                <p className="font-display text-3xl font-bold text-[#C4973A]">200+</p>
-                <p className="text-xs text-muted-foreground font-sans uppercase tracking-wider">Peças Restauradas</p>
+                <p className="font-display text-3xl font-bold text-[#C4973A]">{projetos.length}</p>
+                <p className="text-xs text-muted-foreground font-sans uppercase tracking-wider">Trabalhos no Portfólio</p>
               </div>
               <div className="w-px h-12 bg-border" />
               <div className="text-center">
-                <p className="font-display text-3xl font-bold text-[#C4973A]">100%</p>
-                <p className="text-xs text-muted-foreground font-sans uppercase tracking-wider">Dedicação</p>
+                <p className="font-display text-3xl font-bold text-[#C4973A]">{Math.min(...projetos.map((p) => p.ano))}</p>
+                <p className="text-xs text-muted-foreground font-sans uppercase tracking-wider">Primeiro Trabalho Registrado</p>
               </div>
             </div>
           </motion.div>

@@ -2,10 +2,13 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
+import Image from 'next/image'
 
 const servicos = [
   {
     titulo: 'Restauração',
+    foto: '/gallery/sao-francisco-2026-depois.jpg',
+    legenda: "São Francisco de Assis, quebrado ao meio e reconstituído",
     descricao: 'Recuperação integral de imagens sacras danificadas, devolvendo sua forma e beleza original com técnicas especializadas.',
     icon: (
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -17,6 +20,8 @@ const servicos = [
   },
   {
     titulo: 'Conservação',
+    foto: '/gallery/crucifixo-terco-2026-depois.jpg',
+    legenda: "Crucifixo centenário de madeira",
     descricao: 'Tratamentos preventivos para preservar a integridade das peças sacras, protegendo-as contra deterioração e desgaste.',
     icon: (
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -27,6 +32,8 @@ const servicos = [
   },
   {
     titulo: 'Limpeza',
+    foto: '/gallery/sagrado-coracao-2019-depois.jpg',
+    legenda: "Sagrado Coração de Jesus",
     descricao: 'Remoção cuidadosa de sujidades, fuligem e camadas de verniz oxidado, revelando as cores originais da peça.',
     icon: (
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -38,6 +45,8 @@ const servicos = [
   },
   {
     titulo: 'Douramento',
+    foto: '/gallery/sao-gabriel-arcanjo-2024-depois.jpg',
+    legenda: "São Gabriel Arcanjo, com a coroa refeita",
     descricao: 'Aplicação artesanal de folha de ouro e técnicas de douração que restituem o esplendor das peças sacras.',
     icon: (
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -50,6 +59,8 @@ const servicos = [
   },
   {
     titulo: 'Policromia',
+    foto: '/gallery/joana-darc-2026-depois.jpg',
+    legenda: "Santa Joana d'Arc, pintada a partir da peça em branco",
     descricao: 'Repintura fiel e detalhada das imagens, respeitando as cores e técnicas originais de cada época e escola artística.',
     icon: (
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -107,13 +118,35 @@ export default function ServicosSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 * index }}
-              className="group bg-white rounded-lg p-8 shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-lg)] transition-all duration-300 hover:-translate-y-1 border border-transparent hover:border-[#C4973A]/20"
+              className="group bg-white rounded-lg overflow-hidden shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-lg)] transition-all duration-300 hover:-translate-y-1 border border-transparent hover:border-[#C4973A]/20 flex flex-col"
             >
-              <div className="text-[#C4973A] mb-5 group-hover:scale-110 transition-transform duration-300">
-                {servico?.icon}
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#1E2D40]">
+                {servico?.foto ? (
+                  <>
+                    <Image
+                      src={servico.foto}
+                      alt={servico.legenda}
+                      fill
+                      className="object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-700"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                    <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent text-white/90 text-[11px] font-sans px-4 pt-6 pb-2">
+                      {servico.legenda}
+                    </span>
+                  </>
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-[#C4973A] [&_svg]:w-24 [&_svg]:h-24">
+                    {servico?.icon}
+                  </div>
+                )}
               </div>
-              <h3 className="font-display text-2xl font-semibold text-navy mb-3">{servico?.titulo ?? ''}</h3>
-              <p className="text-muted-foreground font-sans text-sm leading-relaxed">{servico?.descricao ?? ''}</p>
+              <div className="p-7">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="text-[#C4973A] [&_svg]:w-7 [&_svg]:h-7">{servico?.icon}</span>
+                  <h3 className="font-display text-2xl font-semibold text-navy">{servico?.titulo ?? ''}</h3>
+                </div>
+                <p className="text-muted-foreground font-sans text-sm leading-relaxed">{servico?.descricao ?? ''}</p>
+              </div>
             </motion.div>
           )) ?? []}
         </div>

@@ -1,11 +1,15 @@
 // Acervo antes/depois do Ateliê Neuli Paz (mais recentes primeiro).
 // Usado pela galeria e pelo fundo rotativo da hero.
+export type Tipo = 'quebrada' | 'pintura' | 'madeira' | 'presepio'
+
 export interface Projeto {
   nome: string
   ano: number
   mes?: string
   /** Depois alinhado ao antes (mesma escala e posição), para o comparador deslizante */
   comparar?: string
+  /** Categorias para os filtros da galeria */
+  tipos?: Tipo[]
   /** O que foi feito na peça */
   descricao: string
   antes: string
@@ -21,6 +25,7 @@ export const projetos: Projeto[] = [
     mes: 'Dezembro',
     antes: '/gallery/joana-darc-2026-antes.jpg',
     depois: '/gallery/joana-darc-2026-depois.jpg',
+    tipos: ['pintura'],
   },
   {
     nome: 'São José com o Menino Jesus (grande)',
@@ -59,6 +64,7 @@ export const projetos: Projeto[] = [
     mes: 'Setembro',
     antes: '/gallery/sao-francisco-2026-antes.jpg',
     depois: '/gallery/sao-francisco-2026-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'Santo Expedito',
@@ -78,6 +84,7 @@ export const projetos: Projeto[] = [
     mes: 'Agosto',
     antes: '/gallery/desatadora-ii-2026-antes.jpg',
     depois: '/gallery/desatadora-ii-2026-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'Crucifixo e Terço Centenários',
@@ -87,6 +94,7 @@ export const projetos: Projeto[] = [
     mes: 'Agosto',
     antes: '/gallery/crucifixo-terco-2026-antes.jpg',
     depois: '/gallery/crucifixo-terco-2026-depois.jpg',
+    tipos: ['madeira'],
   },
   {
     nome: 'Nossa Senhora da França',
@@ -96,6 +104,7 @@ export const projetos: Projeto[] = [
     mes: 'Julho',
     antes: '/gallery/ns-franca-2026-antes.jpg',
     depois: '/gallery/ns-franca-2026-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'Nossa Senhora de Lourdes',
@@ -105,6 +114,7 @@ export const projetos: Projeto[] = [
     mes: 'Julho',
     antes: '/gallery/ns-lourdes-2026-antes.jpg',
     depois: '/gallery/ns-lourdes-2026-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'São Rafael Arcanjo',
@@ -137,6 +147,7 @@ export const projetos: Projeto[] = [
       'Cabeça quebrada e solta, com lascas no corpo. Colagem da cabeça, reconstituição das áreas perdidas, limpeza e repintura em branco, com barrados dourados e as três rosas.',
     antes: '/gallery/ns-rosa-mistica-2026-antes.jpg',
     depois: '/gallery/ns-rosa-mistica-2026-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'São Gabriel Arcanjo',
@@ -145,6 +156,7 @@ export const projetos: Projeto[] = [
       'Coroa (resplendor) perdida, refeita pelo ateliê. Limpeza, repintura das asas em azul e douramento das vestes, dos detalhes e da base.',
     antes: '/gallery/sao-gabriel-arcanjo-2024-antes.jpg',
     depois: '/gallery/sao-gabriel-arcanjo-2024-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'São Judas Tadeu',
@@ -170,6 +182,7 @@ export const projetos: Projeto[] = [
       'Cristo de madeira desmontado, com braços soltos e partes quebradas. Remontagem e fixação das peças, tratamento especial de conservação da madeira e montagem na cruz com base.',
     antes: '/gallery/crucifixo-madeira-2019-antes.jpg',
     depois: '/gallery/crucifixo-madeira-2019-depois.jpg',
+    tipos: ['quebrada', 'madeira'],
   },
   {
     nome: 'Anjinho Querubim',
@@ -178,6 +191,7 @@ export const projetos: Projeto[] = [
       'Peça em branco, sem pintura. Limpeza e pintura artística: tons de pele, tecido e concha em dourado e base em verde.',
     antes: '/gallery/anjinho-querubim-2018-antes.jpg',
     depois: '/gallery/anjinho-querubim-2018-depois.jpg',
+    tipos: ['pintura'],
   },
   {
     nome: 'São Sebastião',
@@ -194,6 +208,7 @@ export const projetos: Projeto[] = [
       'Mão quebrada. Reconstituição da mão, limpeza e repintura, com túnica rosa.',
     antes: '/gallery/menino-jesus-2017-antes.jpg',
     depois: '/gallery/menino-jesus-2017-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'Santa Luzia',
@@ -218,6 +233,7 @@ export const projetos: Projeto[] = [
       'Imagem estilhaçada em muitos pedaços, com os raios das mãos e o resplendor soltos. Reconstituição total da peça, recolocação dos raios e do resplendor de estrelas, limpeza e repintura.',
     antes: '/gallery/ns-gracas-2013-antes.jpg',
     depois: '/gallery/ns-gracas-2013-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'Santo Antônio',
@@ -285,6 +301,7 @@ export const projetos: Projeto[] = [
     antes: '/gallery/ns-aparecida-madeira-2006-antes.jpg',
     depois: '/gallery/ns-aparecida-madeira-2006-depois.jpg',
     comparar: '/gallery/ns-aparecida-madeira-2006-depois-alinhado.jpg',
+    tipos: ['madeira'],
   },
 
   {
@@ -303,6 +320,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: manto azul, túnica branca e base com vegetação.',
     antes: '/gallery/presepio-nossa-senhora-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-nossa-senhora-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Rei Mago Baltazar — Presépio Holandês',
@@ -311,6 +329,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: manto vinho com barrados dourados, urna dourada e base.',
     antes: '/gallery/presepio-rei-mago-baltazar-2005-antes.jpg',
     depois: '/gallery/presepio-rei-mago-baltazar-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Rei Mago Gaspar — Presépio Holandês',
@@ -319,6 +338,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: turbante, manto rosado, calça vermelha, cofre dourado e base.',
     antes: '/gallery/presepio-rei-mago-gaspar-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-rei-mago-gaspar-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Rei Mago Belchior — Presépio Holandês',
@@ -328,6 +348,7 @@ export const projetos: Projeto[] = [
     antes: '/gallery/presepio-rei-mago-belchior-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-rei-mago-belchior-do-presepio-holandes-2005-depois.jpg',
     comparar: '/gallery/presepio-rei-mago-belchior-do-presepio-holandes-2005-depois-alinhado.jpg',
+    tipos: ['quebrada', 'presepio'],
   },
   {
     nome: 'Anjo — Presépio Holandês',
@@ -336,6 +357,7 @@ export const projetos: Projeto[] = [
       'Braço, asa e parte da faixa “Gloria in excelsis Deo” quebrados. Colagem e reconstituição das partes, limpeza e repintura: túnica azul, saia rosa, asas e faixa em prata.',
     antes: '/gallery/presepio-anjo-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-anjo-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['quebrada', 'presepio'],
   },
   {
     nome: 'Pastor 1 — Presépio Holandês',
@@ -344,6 +366,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: manto laranja, faixa verde e base.',
     antes: '/gallery/presepio-pastor-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-pastor-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Pastor 2 — Presépio Holandês',
@@ -352,6 +375,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: manto ocre, camisa vermelha, chapéu verde e base.',
     antes: '/gallery/presepio-pastor-2-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-pastor-2-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Pastor 3 — Presépio Holandês',
@@ -360,6 +384,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: casaco verde, calça laranja, chapéu e o cão, na base.',
     antes: '/gallery/presepio-pastor-3-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-pastor-3-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Pastor 4 — Presépio Holandês',
@@ -369,6 +394,7 @@ export const projetos: Projeto[] = [
     antes: '/gallery/presepio-pastor-4-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-pastor-4-do-presepio-holandes-2005-depois.jpg',
     comparar: '/gallery/presepio-pastor-4-do-presepio-holandes-2005-depois-alinhado.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Camelo — Presépio Holandês',
@@ -377,6 +403,7 @@ export const projetos: Projeto[] = [
       'Peça quebrada, com perna e cabeça soltas. Colagem e reconstituição das partes, limpeza e repintura, com sela vermelha e manta verde.',
     antes: '/gallery/presepio-camelo-de-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-camelo-de-presepio-holandes-2005-depois.jpg',
+    tipos: ['quebrada', 'presepio'],
   },
   {
     nome: 'Cavalo — Presépio Holandês',
@@ -385,6 +412,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa em marrom, com crina escura e base com vegetação.',
     antes: '/gallery/presepio-cavalo-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-cavalo-do-presepio-holandes-2005-depois.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Vaca — Presépio Holandês',
@@ -394,6 +422,7 @@ export const projetos: Projeto[] = [
     antes: '/gallery/presepio-vaca-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-vaca-do-presepio-holandes-2005-depois.jpg',
     comparar: '/gallery/presepio-vaca-do-presepio-holandes-2005-depois-alinhado.jpg',
+    tipos: ['presepio'],
   },
   {
     nome: 'Carneiros — Presépio Holandês',
@@ -402,6 +431,7 @@ export const projetos: Projeto[] = [
       'Um dos carneiros com a cabeça quebrada. Colagem, limpeza e repintura das peças em branco, com bases em verde.',
     antes: '/gallery/presepio-carneiros-de-presepio-2005-antes.jpg',
     depois: '/gallery/presepio-carneiros-de-presepio-2005-depois.jpg',
+    tipos: ['quebrada', 'presepio'],
   },
   {
     nome: 'Nossa Senhora da Conceição',
@@ -410,6 +440,7 @@ export const projetos: Projeto[] = [
       'Imagem com grande parte do manto e das costas quebrada. Reconstituição das partes perdidas, limpeza e repintura.',
     antes: '/gallery/ns-conceicao-2005-antes.jpg',
     depois: '/gallery/ns-conceicao-2005-depois.jpg',
+    tipos: ['quebrada'],
   },
   {
     nome: 'Nossa Senhora Aparecida',
@@ -418,6 +449,7 @@ export const projetos: Projeto[] = [
       'Base quebrada. Reconstituição da base, limpeza e repintura: manto azul com barrado dourado e pedrarias, coroa e base com anjo.',
     antes: '/gallery/ns-aparecida-2001-antes.jpg',
     depois: '/gallery/ns-aparecida-2001-depois.jpg',
+    tipos: ['quebrada'],
   },
 ]
 
@@ -440,3 +472,18 @@ export function imagemDoDia(data = new Date()) {
   const dia = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000)
   return heroImagens[dia % heroImagens.length]
 }
+
+/** Endereço da página de cada trabalho: /trabalhos/<slug> */
+export function slugDe(p: Projeto) {
+  return p.antes.replace('/gallery/', '').replace(/-antes\.jpg$/, '')
+}
+
+export const tiposFiltro: { id: Tipo; rotulo: string }[] = [
+  { id: 'quebrada', rotulo: 'Peças quebradas' },
+  { id: 'pintura', rotulo: 'Pintura artística' },
+  { id: 'madeira', rotulo: 'Madeira' },
+  { id: 'presepio', rotulo: 'Presépio' },
+]
+
+/** Presépio Holandês: agrupado em um único cartão na galeria */
+export const ehPresepio = (p: Projeto) => p.antes.includes('/presepio-')

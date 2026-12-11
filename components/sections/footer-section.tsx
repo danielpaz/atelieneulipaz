@@ -3,7 +3,8 @@
 export default function FooterSection() {
   const scrollToSection = (id: string) => {
     const el = document?.getElementById?.(id ?? '')
-    el?.scrollIntoView?.({ behavior: 'smooth' })
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    else window.location.href = `/#${id}`
   }
 
   return (
@@ -16,6 +17,8 @@ export default function FooterSection() {
             <p className="text-white/50 font-sans text-sm leading-relaxed mb-6">
               Especialistas em restauração e conservação de imagens sacras católicas.
               Tradição, técnica e reverência em cada trabalho.
+              <br />
+              <span className="text-white/70">Divinópolis – MG · atendemos todo o Brasil</span>
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -64,6 +67,8 @@ export default function FooterSection() {
                 { label: 'A Artista', id: 'artista' },
                 { label: 'Serviços', id: 'servicos' },
                 { label: 'Portfólio', id: 'galeria' },
+                { label: 'Como Funciona', id: 'como-funciona' },
+                { label: 'Dúvidas', id: 'duvidas' },
                 { label: 'Público', id: 'publico' },
                 { label: 'Contato', id: 'contato' },
               ]?.map?.((link: any) => (

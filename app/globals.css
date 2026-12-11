@@ -97,6 +97,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* compensa o cabeçalho fixo */
+}
+
+html,
+body {
+  overflow-x: clip; /* animações de entrada não criam rolagem lateral no celular */
 }
 
 @layer utilities {

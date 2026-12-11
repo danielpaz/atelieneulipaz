@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: 'Ateliê Neuli Paz | Restauração de Imagens Sacras Católicas em Minas Gerais',
     template: '%s | Ateliê Neuli Paz',
   },
-  description: 'Restauração e conservação de imagens sacras católicas com mais de 20 anos de experiência. Serviços de douramento, policromia, limpeza e restauro de altares para igrejas, santuários e particulares em Minas Gerais e todo o Brasil.',
+  description: 'Restauração e conservação de imagens sacras católicas com mais de 20 anos de experiência. Serviços de douramento, policromia, limpeza e restauro de altares para igrejas, santuários e particulares em Divinópolis, Minas Gerais e todo o Brasil.',
   keywords: [
     'restauração de imagens sacras',
     'conservação de arte sacra',
@@ -36,6 +36,8 @@ export const metadata: Metadata = {
     'Neuli Paz',
     'arte sacra católica',
     'restauração Minas Gerais',
+    'restauração de imagens sacras Divinópolis',
+    'restauração de santos Divinópolis',
     'conservação de santos',
     'restauração de Nossa Senhora',
     'restauração de imagens de gesso',
