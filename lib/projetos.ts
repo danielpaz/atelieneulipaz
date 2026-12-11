@@ -26,7 +26,7 @@ export const projetos: Projeto[] = [
     nome: 'São José com o Menino Jesus (grande)',
     ano: 2026,
     descricao:
-      'Limpeza e repintura completa, com acabamento envelhecido (pátina) no manto, túnica verde e lírios. Menino Jesus em branco com barrados dourados e globo azul.',
+      'Pintura desgastada e envelhecida. Limpeza e repintura completa: manto em laranja e marrom com barrados dourados, túnica verde, lírios brancos e base gramada; Menino Jesus com túnica branca, detalhes dourados e globo azul.',
     mes: 'Novembro',
     antes: '/gallery/sao-jose-ii-2026-antes.jpg',
     depois: '/gallery/sao-jose-ii-2026-depois.jpg',
