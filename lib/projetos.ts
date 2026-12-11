@@ -455,7 +455,7 @@ export const projetos: Projeto[] = [
 
 /** Fotos restauradas (depois) usadas no fundo da hero — uma por dia. */
 // Só fotos recentes (2024+), com resolução boa para tela cheia; fica de fora a de baixa resolução.
-const foraDaHero = ['joana-darc-2026']
+const foraDaHero = ['joana-darc-2026', 'ns-rosa-mistica-2026'] // baixa resolução; topo da cabeça cortado na foto original
 export const heroImagens: { src: string; nome: string }[] = projetos
   .filter((p) => p.ano >= 2024 && !foraDaHero.some((k) => p.depois.includes(k)))
   .map((p) => ({ src: p.depois, nome: p.nome }))
