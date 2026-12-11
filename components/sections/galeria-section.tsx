@@ -119,6 +119,9 @@ export default function GaleriaSection() {
                   {projeto?.nome ?? ''}
                 </h3>
                 <p className="text-[#C4973A] text-sm font-sans mt-1">{projeto?.mes ? `${projeto.mes} de ${projeto.ano}` : projeto?.ano ?? ''}</p>
+                {projeto?.descricao && (
+                  <p className="text-muted-foreground text-sm font-sans mt-2 leading-relaxed">{projeto.descricao}</p>
+                )}
               </div>
             </motion.div>
           )) ?? []}
@@ -191,6 +194,9 @@ export default function GaleriaSection() {
                     {isDepois ? 'Depois' : 'Antes'}
                   </span>
                 </div>
+                {selectedProjeto?.descricao && (
+                  <p className="text-white/80 text-sm font-sans mt-3 max-w-xl mx-auto leading-relaxed">{selectedProjeto.descricao}</p>
+                )}
               </div>
               {/* Navigation */}
               <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-2">
