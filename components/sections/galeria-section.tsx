@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Image from 'next/image'
 import { projetos, type Projeto } from '@/lib/projetos'
+import CompareSlider from '@/components/compare-slider'
 
 
 const decadas = ['Todos', '2020s', '2010s', '2000s'] as const
@@ -81,7 +82,16 @@ export default function GaleriaSection() {
               className="bg-white rounded-xl shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-lg)] transition-all duration-300 overflow-hidden group"
             >
               {/* Antes / Depois */}
-              <div className="grid grid-cols-2 gap-0.5 bg-gray-100">
+              <div className="relative grid grid-cols-2 gap-0.5 bg-gray-100">
+                {projeto?.comparar && (
+                  <button
+                    onClick={() => setSelectedIndex(index * 2)}
+                    className="absolute z-10 top-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 bg-white/90 hover:bg-white text-[#1E2D40] text-[11px] font-sans font-semibold px-3 py-1 rounded-full shadow-md transition-colors"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>
+                    Deslize para comparar
+                  </button>
+                )}
                 <div
                   className="relative aspect-[3/4] cursor-pointer overflow-hidden"
                   onClick={() => setSelectedIndex(index * 2)}
@@ -175,6 +185,17 @@ export default function GaleriaSection() {
               className="relative max-w-4xl max-h-[85vh] w-full"
               onClick={(e: React.MouseEvent) => e?.stopPropagation?.()}
             >
+              {selectedProjeto?.comparar ? (
+                <div className="relative w-full h-[70vh] flex justify-center">
+                  <CompareSlider
+                    key={selectedProjeto.comparar}
+                    antes={selectedProjeto.antes}
+                    depois={selectedProjeto.comparar}
+                    alt={selectedProjeto.nome}
+                    className="h-full aspect-[3/4] max-w-full rounded-lg"
+                  />
+                </div>
+              ) : (
               <div className="relative w-full h-[70vh] rounded-lg overflow-hidden">
                 <Image
                   src={isDepois ? (selectedProjeto?.depois ?? '') : (selectedProjeto?.antes ?? '')}
@@ -184,15 +205,20 @@ export default function GaleriaSection() {
                   sizes="100vw"
                 />
               </div>
+              )}
               <div className="text-center mt-4">
                 <p className="text-white font-display text-xl">{selectedProjeto?.nome ?? ''}</p>
                 <div className="flex items-center justify-center gap-3 mt-2">
                   <span className="text-white/60 text-sm font-sans">{selectedProjeto?.mes ? `${selectedProjeto.mes} de ${selectedProjeto.ano}` : selectedProjeto?.ano ?? ''}</span>
+                  {selectedProjeto?.comparar ? (
+                    <span className="text-white/60 text-xs font-sans">Arraste para comparar</span>
+                  ) : (
                   <span className={`text-xs font-sans font-bold px-3 py-0.5 rounded-full ${
                     isDepois ? 'bg-emerald-600/80 text-white' : 'bg-red-600/80 text-white'
                   }`}>
                     {isDepois ? 'Depois' : 'Antes'}
                   </span>
+                  )}
                 </div>
                 {selectedProjeto?.descricao && (
                   <p className="text-white/80 text-sm font-sans mt-3 max-w-xl mx-auto leading-relaxed">{selectedProjeto.descricao}</p>
@@ -204,8 +230,12 @@ export default function GaleriaSection() {
                   onClick={(e: React.MouseEvent) => {
                     e?.stopPropagation?.()
                     setSelectedIndex((prev: number | null) => {
-                      if (prev === null || prev === 0) return (filteredProjetos.length * 2) - 1
-                      return prev - 1
+                      const total = filteredProjetos.length * 2
+                      let i = prev === null || prev === 0 ? total - 1 : prev - 1
+                      // projetos com comparador ocupam uma só "tela"
+                      if (prev !== null && filteredProjetos[Math.floor(prev / 2)]?.comparar && prev % 2 === 1) i = prev - 2 < 0 ? total - 1 : prev - 2
+                      if (filteredProjetos[Math.floor(i / 2)]?.comparar) i -= i % 2
+                      return i
                     })
                   }}
                   className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center text-white transition-colors"
@@ -220,7 +250,8 @@ export default function GaleriaSection() {
                     e?.stopPropagation?.()
                     setSelectedIndex((prev: number | null) => {
                       if (prev === null) return 0
-                      return (prev + 1) % (filteredProjetos.length * 2)
+                      const passo = filteredProjetos[Math.floor(prev / 2)]?.comparar ? 2 - (prev % 2) : 1
+                      return (prev + passo) % (filteredProjetos.length * 2)
                     })
                   }}
                   className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center text-white transition-colors"

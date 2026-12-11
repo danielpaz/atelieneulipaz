@@ -4,6 +4,8 @@ export interface Projeto {
   nome: string
   ano: number
   mes?: string
+  /** Depois alinhado ao antes (mesma escala e posição), para o comparador deslizante */
+  comparar?: string
   /** O que foi feito na peça */
   descricao: string
   antes: string
@@ -37,6 +39,7 @@ export const projetos: Projeto[] = [
     mes: 'Setembro',
     antes: '/gallery/sao-jose-2026-antes.jpg',
     depois: '/gallery/sao-jose-2026-depois.jpg',
+    comparar: '/gallery/sao-jose-2026-depois-alinhado.jpg',
   },
   {
     nome: 'Nossa Senhora Desatadora dos Nós III',
@@ -46,6 +49,7 @@ export const projetos: Projeto[] = [
     mes: 'Setembro',
     antes: '/gallery/desatadora-iii-2026-antes.jpg',
     depois: '/gallery/desatadora-iii-2026-depois.jpg',
+    comparar: '/gallery/desatadora-iii-2026-depois-alinhado.jpg',
   },
   {
     nome: 'São Francisco de Assis',
@@ -64,6 +68,7 @@ export const projetos: Projeto[] = [
     mes: 'Agosto',
     antes: '/gallery/santo-expedito-2026-antes.jpg',
     depois: '/gallery/santo-expedito-2026-depois.jpg',
+    comparar: '/gallery/santo-expedito-2026-depois-alinhado.jpg',
   },
   {
     nome: 'Nossa Senhora Desatadora dos Nós II',
@@ -156,6 +161,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: manto vermelho com detalhes dourados, túnica branca e coração em destaque.',
     antes: '/gallery/sagrado-coracao-2019-antes.jpg',
     depois: '/gallery/sagrado-coracao-2019-depois.jpg',
+    comparar: '/gallery/sagrado-coracao-2019-depois-alinhado.jpg',
   },
   {
     nome: 'Crucifixo de Madeira',
@@ -220,6 +226,7 @@ export const projetos: Projeto[] = [
       'Limpeza, reparo de lascas na base e repintura completa: hábito marrom, cordão dourado e Menino Jesus.',
     antes: '/gallery/santo-antonio-2012-antes.jpg',
     depois: '/gallery/santo-antonio-2012-depois.jpg',
+    comparar: '/gallery/santo-antonio-2012-depois-alinhado.jpg',
   },
   {
     nome: 'Nossa Senhora da Conceição',
@@ -252,6 +259,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: túnica azul e manjedoura em prata.',
     antes: '/gallery/menino-jesus-2009a-antes.jpg',
     depois: '/gallery/menino-jesus-2009a-depois.jpg',
+    comparar: '/gallery/menino-jesus-2009a-depois-alinhado.jpg',
   },
   {
     nome: 'Nossa Senhora Aparecida',
@@ -276,6 +284,7 @@ export const projetos: Projeto[] = [
       'Imagem esculpida em madeira. Limpeza e tratamento especial de conservação da madeira, com realce dos filetes dourados e da coroa.',
     antes: '/gallery/ns-aparecida-madeira-2006-antes.jpg',
     depois: '/gallery/ns-aparecida-madeira-2006-depois.jpg',
+    comparar: '/gallery/ns-aparecida-madeira-2006-depois-alinhado.jpg',
   },
 
   {
@@ -285,6 +294,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: manto marrom, túnica azul, lírios e Menino Jesus com túnica pontilhada.',
     antes: '/gallery/sao-jose-2005-antes.jpg',
     depois: '/gallery/sao-jose-2005-depois.jpg',
+    comparar: '/gallery/sao-jose-2005-depois-alinhado.jpg',
   },
   {
     nome: 'Nossa Senhora — Presépio Holandês',
@@ -317,6 +327,7 @@ export const projetos: Projeto[] = [
       'Lascas na perna e na base. Reconstituição, limpeza e repintura: manto roxo com estrelas, túnica branca, coroa e presente em dourado.',
     antes: '/gallery/presepio-rei-mago-belchior-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-rei-mago-belchior-do-presepio-holandes-2005-depois.jpg',
+    comparar: '/gallery/presepio-rei-mago-belchior-do-presepio-holandes-2005-depois-alinhado.jpg',
   },
   {
     nome: 'Anjo — Presépio Holandês',
@@ -357,6 +368,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa: colete verde, camisa amarela, calça azul e o gato, na base.',
     antes: '/gallery/presepio-pastor-4-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-pastor-4-do-presepio-holandes-2005-depois.jpg',
+    comparar: '/gallery/presepio-pastor-4-do-presepio-holandes-2005-depois-alinhado.jpg',
   },
   {
     nome: 'Camelo — Presépio Holandês',
@@ -381,6 +393,7 @@ export const projetos: Projeto[] = [
       'Limpeza e repintura completa em cinza, com a vegetação em verde e base.',
     antes: '/gallery/presepio-vaca-do-presepio-holandes-2005-antes.jpg',
     depois: '/gallery/presepio-vaca-do-presepio-holandes-2005-depois.jpg',
+    comparar: '/gallery/presepio-vaca-do-presepio-holandes-2005-depois-alinhado.jpg',
   },
   {
     nome: 'Carneiros — Presépio Holandês',
