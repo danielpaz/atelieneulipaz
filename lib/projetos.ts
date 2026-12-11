@@ -21,7 +21,7 @@ export const projetos: Projeto[] = [
     depois: '/gallery/joana-darc-2026-depois.jpg',
   },
   {
-    nome: 'São José com o Menino Jesus II',
+    nome: 'São José com o Menino Jesus (grande)',
     ano: 2026,
     descricao:
       'Limpeza e repintura completa, com acabamento envelhecido (pátina) no manto, túnica verde e lírios. Menino Jesus em branco com barrados dourados e globo azul.',
