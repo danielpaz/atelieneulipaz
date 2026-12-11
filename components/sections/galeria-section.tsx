@@ -15,6 +15,12 @@ interface Projeto {
 
 const projetos: Projeto[] = [
   {
+    nome: 'São José com o Menino Jesus II',
+    ano: 2026,
+    antes: '/gallery/sao-jose-ii-2026-antes.jpg',
+    depois: '/gallery/sao-jose-ii-2026-depois.jpg',
+  },
+  {
     nome: 'São José com o Menino Jesus',
     ano: 2026,
     mes: 'Setembro',
