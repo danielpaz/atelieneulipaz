@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { perguntas } from '@/lib/faq'
+import { track } from '@/lib/analytics'
 
 export default function FaqSection() {
   const [aberta, setAberta] = useState<number | null>(0)
@@ -23,7 +24,10 @@ export default function FaqSection() {
                 <button
                   className="w-full flex items-center justify-between gap-4 text-left px-6 py-5"
                   aria-expanded={aberto}
-                  onClick={() => setAberta(aberto ? null : i)}
+                  onClick={() => {
+                    if (!aberto) track('abrir_duvida', { pergunta: q.p })
+                    setAberta(aberto ? null : i)
+                  }}
                 >
                   <span className="font-display text-xl text-navy">{q.p}</span>
                   <svg

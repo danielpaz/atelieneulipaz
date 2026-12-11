@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const p = porSlug(slug)
   if (!p) return {}
-  const titulo = `${p.nome} (${p.ano}) — antes e depois`
+  const titulo = `${p.nome} (${p.ano}): restauração, antes e depois`
   return {
     title: titulo,
     description: p.descricao,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${titulo} | Ateliê Neuli Paz`,
       description: p.descricao,
       url: `${SITE}/trabalhos/${slug}`,
-      images: [{ url: p.depois, width: 1200, height: 1600, alt: `${p.nome} restaurada pelo Ateliê Neuli Paz` }],
+      images: [{ url: p.depois.replace('.webp', '.jpg'), width: 1200, height: 1600, alt: `${p.nome} restaurada pelo Ateliê Neuli Paz` }],
       locale: 'pt_BR',
       type: 'article',
     },
@@ -49,13 +49,22 @@ export default async function TrabalhoPage({ params }: { params: Promise<{ slug:
     `Olá! Vi o trabalho "${p.nome}" no site e gostaria de um orçamento para restaurar uma imagem.`,
   )}`
 
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Trabalhos', item: `${SITE}/#galeria` },
+      { '@type': 'ListItem', position: 3, name: p.nome, item: `${SITE}/trabalhos/${slug}` },
+    ],
+  }
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: `Restauração: ${p.nome}`,
     dateCreated: `${p.ano}`,
     description: p.descricao,
-    image: [`${SITE}${p.antes}`, `${SITE}${p.depois}`],
+    image: [`${SITE}${p.antes.replace('.webp', '.jpg')}`, `${SITE}${p.depois.replace('.webp', '.jpg')}`],
     url: `${SITE}/trabalhos/${slug}`,
     creator: { '@id': `${SITE}/#business` },
     inLanguage: 'pt-BR',
@@ -64,6 +73,7 @@ export default async function TrabalhoPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <SiteHeader solido />
       <main className="min-h-screen bg-warm-white pt-28 pb-24">
         <div className="max-w-5xl mx-auto px-6">

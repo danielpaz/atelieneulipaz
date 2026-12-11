@@ -26,7 +26,9 @@ const jsonLd = {
       url: 'https://neulipaz.com.br',
       telephone: '+5537999891331',
       email: 'neuli.paz+atelie@gmail.com',
-      image: 'https://neulipaz.com.br/og-image.png',
+      image: ['https://neulipaz.com.br/og-image.jpg', 'https://neulipaz.com.br/sobre-acervo.jpg'],
+      logo: 'https://neulipaz.com.br/favicon.svg',
+      knowsAbout: ['restauração de imagens sacras', 'conservação de arte sacra', 'douramento', 'policromia', 'imagens de gesso', 'imagens de madeira', 'presépios'],
       priceRange: '$$',
       address: {
         '@type': 'PostalAddress',
@@ -34,10 +36,11 @@ const jsonLd = {
         addressRegion: 'MG',
         addressCountry: 'BR',
       },
-      areaServed: {
-        '@type': 'Country',
-        name: 'Brasil',
-      },
+      areaServed: [
+        { '@type': 'City', name: 'Divinópolis' },
+        { '@type': 'State', name: 'Minas Gerais' },
+        { '@type': 'Country', name: 'Brasil' },
+      ],
       founder: {
         '@type': 'Person',
         name: 'Neuli Paz Menezes',
@@ -117,7 +120,7 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': 'https://neulipaz.com.br/#webpage',
       url: 'https://neulipaz.com.br',
-      name: 'Ateliê Neuli Paz | Restauração de Imagens Sacras Católicas em Minas Gerais',
+      name: 'Ateliê Neuli Paz | Restauração de Imagens Sacras em Divinópolis (MG)',
       isPartOf: {
         '@id': 'https://neulipaz.com.br/#website',
       },

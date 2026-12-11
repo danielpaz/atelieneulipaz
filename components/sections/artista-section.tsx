@@ -11,7 +11,7 @@ export default function ArtistaSection() {
     <section id="artista" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-[#1E2D40]" />
-      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'https://i.ytimg.com/vi/iQ5g7w3oVgc/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC0jSEZXF_rtq6hmF_XMuGiuTuakQ d=\'M30 0L60 30L30 60L0 30Z\' fill=\'none\' stroke=\'%23C4973A\' stroke-width=\'0.5\'/%3E%3C/svg%3E")', backgroundSize: '60px 60px' }} />
+      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 0L60 30L30 60L0 30Z\' fill=\'none\' stroke=\'%23C4973A\' stroke-width=\'0.5\'/%3E%3C/svg%3E")', backgroundSize: '60px 60px' }} />
 
       <div ref={ref} className="relative max-w-6xl mx-auto px-6">
         {/* Header */}
@@ -43,7 +43,7 @@ export default function ArtistaSection() {
               <div className="absolute -inset-1.5 border border-[#C4973A]/10 rounded-lg" />
               <div className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-2xl">
                 <Image
-                  src="/neuli-crucifixo.jpeg"
+                  src="/neuli-crucifixo.webp"
                   alt="Neuli Paz — artista plástica e restauradora de arte sacra"
                   fill
                   className="object-cover object-top"

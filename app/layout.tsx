@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { ChunkLoadErrorHandler } from '@/components/chunk-load-error-handler'
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import AnalyticsEvents from '@/components/analytics-events'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -20,10 +21,10 @@ const lato = Lato({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Ateliê Neuli Paz | Restauração de Imagens Sacras Católicas em Minas Gerais',
+    default: 'Ateliê Neuli Paz | Restauração de Imagens Sacras em Divinópolis (MG)',
     template: '%s | Ateliê Neuli Paz',
   },
-  description: 'Restauração e conservação de imagens sacras católicas com mais de 20 anos de experiência. Serviços de douramento, policromia, limpeza e restauro de altares para igrejas, santuários e particulares em Divinópolis, Minas Gerais e todo o Brasil.',
+  description: 'Restauração de imagens sacras em Divinópolis (MG): peças quebradas reconstituídas, pintura, douramento, limpeza e conservação de imagens de gesso e madeira. Mais de 20 anos de experiência; atendemos todo o Brasil.',
   keywords: [
     'restauração de imagens sacras',
     'conservação de arte sacra',
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     description: 'Mais de 20 anos restaurando imagens sacras católicas com técnica, fé e dedicação. Atendemos igrejas, santuários e particulares em todo o Brasil.',
     url: 'https://neulipaz.com.br',
     siteName: 'Ateliê Neuli Paz',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Ateliê Neuli Paz — Restauração de Arte Sacra' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Ateliê Neuli Paz — Restauração de Arte Sacra' }],
     locale: 'pt_BR',
     type: 'website',
   },
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ateliê Neuli Paz | Restauração de Imagens Sacras',
     description: 'Restauração e conservação de imagens sacras católicas com mais de 20 anos de experiência em Minas Gerais.',
-    images: ['/og-image.png'],
+    images: ['/og-image.jpg'],
   },
   alternates: {
     canonical: 'https://neulipaz.com.br',
@@ -119,6 +120,7 @@ export default function RootLayout({
           {children}
           <Toaster />
           <ChunkLoadErrorHandler />
+          <AnalyticsEvents />
         </ThemeProvider>
       </body>
     </html>

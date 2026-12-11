@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/analytics'
 import { useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
@@ -22,6 +23,7 @@ export default function ContatoSection() {
     const text = `Olá! Meu nome é ${nome ?? ''}. ${servico ? `Serviço: ${servico}. ` : ''}${email ? `E-mail: ${email}. ` : ''}${telefone ? `Tel: ${telefone}. ` : ''}Mensagem: ${mensagem ?? ''}`
     const encoded = encodeURIComponent(text ?? '')
     const url = `https://wa.me/5537999891331?text=${encoded}`
+    track('generate_lead', { metodo: 'formulario_whatsapp', servico: servico || 'nao_informado' })
     window?.open?.(url, '_blank')
     toast?.success?.('Redirecionando para o WhatsApp...')
   }, [nome, email, telefone, mensagem, servico])

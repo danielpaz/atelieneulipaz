@@ -21,7 +21,7 @@ export default function SobreSection() {
           >
             <div className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-xl">
               <Image
-                src="/sobre-acervo.jpg"
+                src="/sobre-acervo.webp"
                 alt="São José com o Menino Jesus, Nossa Senhora de Lourdes e Nossa Senhora Desatadora dos Nós restauradas pelo Ateliê Neuli Paz"
                 fill
                 className="object-cover"

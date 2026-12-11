@@ -39,6 +39,7 @@ export default function WhatsAppButton() {
       </AnimatePresence>
 
       <motion.a
+        data-origem="botao-flutuante"
         href="https://wa.me/5537999891331?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20do%20Ateli%C3%AA%20Neuli%20Paz."
         target="_blank"
         rel="noopener noreferrer"

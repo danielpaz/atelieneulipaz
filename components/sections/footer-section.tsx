@@ -1,5 +1,8 @@
 'use client'
 
+import Link from 'next/link'
+import { servicos } from '@/lib/servicos'
+
 export default function FooterSection() {
   const scrollToSection = (id: string) => {
     const el = document?.getElementById?.(id ?? '')
@@ -88,9 +91,11 @@ export default function FooterSection() {
           <div>
             <h4 className="font-sans text-sm font-bold uppercase tracking-wider text-[#C4973A] mb-4">Serviços</h4>
             <ul className="space-y-2">
-              {['Restauração', 'Conservação', 'Limpeza', 'Douramento', 'Policromia', 'Restauro de Altares']?.map?.((s: string) => (
-                <li key={s}>
-                  <span className="text-white/50 font-sans text-sm">{s}</span>
+              {servicos.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/servicos/${s.slug}`} className="text-white/50 hover:text-[#C4973A] font-sans text-sm transition-colors duration-300">
+                    {s.titulo}
+                  </Link>
                 </li>
               ))}
             </ul>

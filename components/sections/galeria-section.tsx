@@ -7,6 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { projetos, tiposFiltro, ehPresepio, slugDe, type Projeto, type Tipo } from '@/lib/projetos'
 import CompareSlider from '@/components/compare-slider'
+import { track } from '@/lib/analytics'
 
 const decadas = ['Todas', '2020s', '2010s', '2000s'] as const
 type Decada = (typeof decadas)[number]
@@ -89,6 +90,7 @@ export default function GaleriaSection() {
     const telas = telasDe(lista)
     const i = telas.findIndex((t) => t.projeto === projeto && (t.modo === modo || t.modo === 'comparar'))
     setVisor({ telas, i: Math.max(0, i) })
+    track('ver_trabalho', { peca: projeto.nome, ano: projeto.ano })
   }
 
   const passo = useCallback(
@@ -171,9 +173,9 @@ export default function GaleriaSection() {
         {/* Filtros */}
         <div className="flex flex-col items-center gap-3 mb-12">
           <div className="flex flex-wrap justify-center gap-2">
-            <Pill ativo={tipo === 'todos'} onClick={() => { setTipo('todos'); setShowAll(false) }}>Todos</Pill>
+            <Pill ativo={tipo === 'todos'} onClick={() => { setTipo('todos'); setShowAll(false); track('filtrar_galeria', { tipo: 'todos' }) }}>Todos</Pill>
             {tiposFiltro.map((t) => (
-              <Pill key={t.id} ativo={tipo === t.id} onClick={() => { setTipo(t.id); setShowAll(false) }}>
+              <Pill key={t.id} ativo={tipo === t.id} onClick={() => { setTipo(t.id); setShowAll(false); track('filtrar_galeria', { tipo: t.id }) }}>
                 {t.rotulo}
               </Pill>
             ))}
@@ -183,7 +185,7 @@ export default function GaleriaSection() {
             {decadas.map((d) => (
               <button
                 key={d}
-                onClick={() => { setDecada(d); setShowAll(false) }}
+                onClick={() => { setDecada(d); setShowAll(false); track('filtrar_galeria', { periodo: d }) }}
                 className={`px-3 py-1 rounded-full font-sans transition-colors ${
                   decada === d ? 'bg-[#C4973A]/15 text-[#8a6a24] font-semibold' : 'text-[#1E2D40]/70 hover:text-[#C4973A]'
                 }`}

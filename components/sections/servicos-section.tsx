@@ -3,11 +3,13 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Image from 'next/image'
+import Link from 'next/link'
+import { servicos as paginas } from '@/lib/servicos'
 
 const servicos = [
   {
     titulo: 'Restauração',
-    foto: '/gallery/sao-francisco-2026-depois.jpg',
+    foto: '/gallery/sao-francisco-2026-depois.webp',
     legenda: "São Francisco de Assis, quebrado ao meio e reconstituído",
     descricao: 'Recuperação integral de imagens sacras danificadas, devolvendo sua forma e beleza original com técnicas especializadas.',
     icon: (
@@ -20,7 +22,7 @@ const servicos = [
   },
   {
     titulo: 'Conservação',
-    foto: '/gallery/crucifixo-terco-2026-depois.jpg',
+    foto: '/gallery/crucifixo-terco-2026-depois.webp',
     legenda: "Crucifixo centenário de madeira",
     descricao: 'Tratamentos preventivos para preservar a integridade das peças sacras, protegendo-as contra deterioração e desgaste.',
     icon: (
@@ -32,7 +34,7 @@ const servicos = [
   },
   {
     titulo: 'Limpeza',
-    foto: '/gallery/sagrado-coracao-2019-depois.jpg',
+    foto: '/gallery/sagrado-coracao-2019-depois.webp',
     legenda: "Sagrado Coração de Jesus",
     descricao: 'Remoção cuidadosa de sujidades, fuligem e camadas de verniz oxidado, revelando as cores originais da peça.',
     icon: (
@@ -45,7 +47,7 @@ const servicos = [
   },
   {
     titulo: 'Douramento',
-    foto: '/gallery/sao-gabriel-arcanjo-2024-depois.jpg',
+    foto: '/gallery/sao-gabriel-arcanjo-2024-depois.webp',
     legenda: "São Gabriel Arcanjo, com a coroa refeita",
     descricao: 'Aplicação artesanal de folha de ouro e técnicas de douração que restituem o esplendor das peças sacras.',
     icon: (
@@ -59,7 +61,7 @@ const servicos = [
   },
   {
     titulo: 'Policromia',
-    foto: '/gallery/joana-darc-2026-depois.jpg',
+    foto: '/gallery/joana-darc-2026-depois.webp',
     legenda: "Santa Joana d'Arc, pintada a partir da peça em branco",
     descricao: 'Repintura fiel e detalhada das imagens, respeitando as cores e técnicas originais de cada época e escola artística.',
     icon: (
@@ -146,6 +148,12 @@ export default function ServicosSection() {
                   <h3 className="font-display text-2xl font-semibold text-navy">{servico?.titulo ?? ''}</h3>
                 </div>
                 <p className="text-muted-foreground font-sans text-sm leading-relaxed">{servico?.descricao ?? ''}</p>
+                <Link
+                  href={`/servicos/${paginas[index]?.slug ?? ''}`}
+                  className="inline-block mt-4 text-sm font-sans font-semibold text-[#C4973A] hover:text-[#8a6a24]"
+                >
+                  Saiba mais →
+                </Link>
               </div>
             </motion.div>
           )) ?? []}

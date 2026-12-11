@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
+import { track } from '@/lib/analytics'
 
 interface CompareSliderProps {
   antes: string
@@ -14,6 +15,12 @@ export default function CompareSlider({ antes, depois, alt, className = '' }: Co
   const boxRef = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState(50)
   const [arrastando, setArrastando] = useState(false)
+  const usou = useRef(false)
+  const registrar = () => {
+    if (usou.current) return
+    usou.current = true
+    track('comparar_antes_depois', { peca: alt })
+  }
 
   const mover = useCallback((clientX: number) => {
     const r = boxRef.current?.getBoundingClientRect()
@@ -28,6 +35,7 @@ export default function CompareSlider({ antes, depois, alt, className = '' }: Co
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId)
         setArrastando(true)
+        registrar()
         mover(e.clientX)
       }}
       onPointerMove={(e) => arrastando && mover(e.clientX)}
@@ -59,6 +67,7 @@ export default function CompareSlider({ antes, depois, alt, className = '' }: Co
         aria-valuemax={100}
         aria-valuenow={Math.round(pos)}
         onKeyDown={(e) => {
+          registrar()
           if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5))
           if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5))
         }}

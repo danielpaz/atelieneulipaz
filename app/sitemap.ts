@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { projetos, slugDe } from '@/lib/projetos'
+import { servicos } from '@/lib/servicos'
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}/trabalhos/${slugDe(p)}`,
     changeFrequency: 'yearly',
     priority: 0.6,
-    images: [`${siteUrl}${p.antes}`, `${siteUrl}${p.depois}`],
+    images: [`${siteUrl}${p.antes.replace('.webp', '.jpg')}`, `${siteUrl}${p.depois.replace('.webp', '.jpg')}`],
   }))
 
   return [
@@ -19,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    ...servicos.map((s) => ({
+      url: `${siteUrl}/servicos/${s.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     ...trabalhos,
   ]
 }
