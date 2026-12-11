@@ -32,10 +32,10 @@ export default function ArtistaSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Photos column */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-4 flex flex-col items-center gap-6"
+            className="lg:col-span-4 lg:order-2 flex flex-col items-center gap-6"
           >
             {/* Portrait */}
             <div className="relative w-full max-w-sm">
@@ -72,10 +72,10 @@ export default function ArtistaSection() {
 
           {/* Text column */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="lg:col-span-8 space-y-6"
+            className="lg:order-1 lg:col-span-8 space-y-6"
           >
             {/* Opening quote */}
             <div className="relative">
