@@ -14,7 +14,7 @@ export default function HeroSection() {
 
   // Parallax: background moves slower than scroll, with a subtle zoom
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.1, 1.25])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12])
 
   // Fundo alterna diariamente entre as fotos restauradas (depois) do acervo.
   // O site é estático, então a escolha acontece no navegador, após carregar.
@@ -42,16 +42,34 @@ export default function HeroSection() {
         className="absolute inset-0 z-0 will-change-transform"
       >
         {fundo && (
-          <Image
-            key={fundo.src}
-            src={fundo.src}
-            alt={`${fundo.nome} — restaurada pelo Ateliê Neuli Paz`}
-            fill
-            className={`object-cover object-[center_22%] transition-opacity duration-1000 ${carregado ? 'opacity-100' : 'opacity-0'}`}
-            priority
-            sizes="100vw"
-            onLoad={() => setCarregado(true)}
-          />
+          <div className={`absolute inset-0 transition-opacity duration-1000 ${carregado ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Camada de fundo: a mesma foto, desfocada, preenche as laterais */}
+            <Image src={fundo.src} alt="" aria-hidden fill className="object-cover blur-2xl scale-110" sizes="50vw" />
+            {/* A peça inteira, sem cortar cabeça nem base, abaixo do menu */}
+            <div
+              className="absolute top-16 bottom-0 left-1/2 -translate-x-1/2 aspect-[3/4] max-w-full"
+              style={{
+                // bordas da foto se dissolvem no fundo desfocado
+                maskImage:
+                  'linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 10%)',
+                maskComposite: 'intersect',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 10%)',
+                WebkitMaskComposite: 'source-in',
+              }}
+            >
+              <Image
+                key={fundo.src}
+                src={fundo.src}
+                alt={`${fundo.nome} — restaurada pelo Ateliê Neuli Paz`}
+                fill
+                className="object-cover"
+                priority
+                sizes="100vw"
+                onLoad={() => setCarregado(true)}
+              />
+            </div>
+          </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-[#1E2D40]/80 via-[#1E2D40]/60 to-[#1E2D40]/90" />
       </motion.div>
