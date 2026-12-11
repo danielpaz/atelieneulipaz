@@ -2,7 +2,8 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { imagemDoDia } from '@/lib/projetos'
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -15,6 +16,14 @@ export default function HeroSection() {
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.1, 1.25])
 
+  // Fundo alterna diariamente entre as fotos restauradas (depois) do acervo.
+  // O site é estático, então a escolha acontece no navegador, após carregar.
+  const [fundo, setFundo] = useState<{ src: string; nome: string } | null>(null)
+  const [carregado, setCarregado] = useState(false)
+  useEffect(() => {
+    setFundo(imagemDoDia())
+  }, [])
+
   const scrollToContato = () => {
     const el = document?.getElementById?.('contato')
     el?.scrollIntoView?.({ behavior: 'smooth' })
@@ -26,20 +35,24 @@ export default function HeroSection() {
   }
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#1E2D40]">
       {/* Background Image with parallax */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 z-0 will-change-transform"
       >
-        <Image
-          src="/gallery/imagem-restaurada.jpeg"
-          alt="Arte sacra restaurada pelo Ateliê Neuli Paz — vestes e detalhes"
-          fill
-          className="object-cover object-top"
-          priority
-          sizes="100vw"
-        />
+        {fundo && (
+          <Image
+            key={fundo.src}
+            src={fundo.src}
+            alt={`${fundo.nome} — restaurada pelo Ateliê Neuli Paz`}
+            fill
+            className={`object-cover object-[center_22%] transition-opacity duration-1000 ${carregado ? 'opacity-100' : 'opacity-0'}`}
+            priority
+            sizes="100vw"
+            onLoad={() => setCarregado(true)}
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-[#1E2D40]/80 via-[#1E2D40]/60 to-[#1E2D40]/90" />
       </motion.div>
 
