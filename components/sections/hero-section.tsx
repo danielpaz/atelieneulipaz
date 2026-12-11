@@ -51,10 +51,10 @@ export default function HeroSection() {
               style={{
                 // bordas da foto se dissolvem no fundo desfocado
                 maskImage:
-                  'linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 10%)',
+                  'linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 4%)',
                 maskComposite: 'intersect',
                 WebkitMaskImage:
-                  'linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 10%)',
+                  'linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 4%)',
                 WebkitMaskComposite: 'source-in',
               }}
             >
