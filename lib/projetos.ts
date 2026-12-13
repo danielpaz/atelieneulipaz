@@ -18,6 +18,16 @@ export interface Projeto {
 
 export const projetos: Projeto[] = [
   {
+    nome: 'Presépio Completo',
+    ano: 2026,
+    mes: 'Dezembro',
+    descricao:
+      'Presépio com todas as figuras em tons de marfim e dourado envelhecidos. Limpeza e nova pintura artística de cada peça: Menino Jesus na manjedoura dourada, Nossa Senhora de manto azul, São José de manto laranja, os três reis magos com mantos verde, vinho e rosa com barrados dourados, anjo de túnica branca com asas prateadas, pastor com o cordeiro e os animais com bases em verde.',
+    antes: '/gallery/presepio-2026-antes.webp',
+    depois: '/gallery/presepio-2026-depois.webp',
+    tipos: ['presepio'],
+  },
+  {
     nome: "Santa Joana d'Arc",
     ano: 2026,
     descricao:
@@ -455,7 +465,7 @@ export const projetos: Projeto[] = [
 
 /** Fotos restauradas (depois) usadas no fundo da hero — uma por dia. */
 // Só fotos recentes (2024+), com resolução boa para tela cheia; fica de fora a de baixa resolução.
-const foraDaHero = ['joana-darc-2026', 'ns-rosa-mistica-2026'] // baixa resolução; topo da cabeça cortado na foto original
+const foraDaHero = ['joana-darc-2026', 'ns-rosa-mistica-2026', 'presepio-2026'] // baixa resolução; topo da cabeça cortado na foto original
 export const heroImagens: { src: string; nome: string }[] = projetos
   .filter((p) => p.ano >= 2024 && !foraDaHero.some((k) => p.depois.includes(k)))
   .map((p) => ({ src: p.depois, nome: p.nome }))
@@ -485,5 +495,5 @@ export const tiposFiltro: { id: Tipo; rotulo: string }[] = [
   { id: 'presepio', rotulo: 'Presépio' },
 ]
 
-/** Presépio Holandês: agrupado em um único cartão na galeria */
-export const ehPresepio = (p: Projeto) => p.antes.includes('/presepio-')
+/** Presépio Holandês (2005): agrupado em um único cartão na galeria */
+export const ehPresepio = (p: Projeto) => p.antes.includes('/presepio-') && p.ano === 2005
