@@ -8,6 +8,12 @@ export interface Projeto {
   mes?: string
   /** Depois alinhado ao antes (mesma escala e posição), para o comparador deslizante */
   comparar?: string
+  /** Antes usado no comparador, quando difere da foto principal do antes */
+  compararAntes?: string
+  /** Trabalho em destaque: abre no comparador da galeria e aparece primeiro */
+  destaque?: boolean
+  /** Fotos adicionais publicadas na página do trabalho */
+  fotos?: { src: string; legenda: string }[]
   /** Categorias para os filtros da galeria */
   tipos?: Tipo[]
   /** O que foi feito na peça */
@@ -107,14 +113,24 @@ export const projetos: Projeto[] = [
     tipos: ['madeira'],
   },
   {
-    nome: 'Nossa Senhora da França',
+    nome: 'Nossa Senhora da França (par)',
     ano: 2026,
     descricao:
-      'Imagem fragmentada: cabeça do Menino Jesus solta, globo quebrado, véu de Nossa Senhora quebrado nas costas, com abertura, e manto trincado e solto do globo. Colagem e reconstituição das partes, consolidação das trincas, limpeza e pintura em branco, com base dourada.',
+      'Par de imagens de Nossa Senhora da França com danos: cabeça do Menino Jesus solta, globo quebrado, véu de Nossa Senhora quebrado nas costas, com abertura, e manto trincado e solto do globo. Colagem e reconstituição das partes, consolidação das trincas, limpeza e pintura em branco das duas imagens, com base dourada.',
     mes: 'Julho',
     antes: '/gallery/ns-franca-2026-antes.webp',
     depois: '/gallery/ns-franca-2026-depois.webp',
+    compararAntes: '/gallery/ns-franca-2026-comparar-antes.webp',
+    comparar: '/gallery/ns-franca-2026-comparar-depois.webp',
     tipos: ['quebrada'],
+    destaque: true,
+    fotos: [
+      { src: '/gallery/ns-franca-2026-foto-1.webp', legenda: 'Antes: Menino Jesus sem cabeça e véu de Nossa Senhora quebrado nas costas' },
+      { src: '/gallery/ns-franca-2026-foto-2.webp', legenda: 'Antes: vista de frente, com o Menino sem cabeça' },
+      { src: '/gallery/ns-franca-2026-foto-3.webp', legenda: 'Antes: manto trincado junto ao globo' },
+      { src: '/gallery/ns-franca-2026-foto-4.webp', legenda: 'Antes: manto solto do globo' },
+      { src: '/gallery/ns-franca-2026-foto-5.webp', legenda: 'Depois: as duas imagens restauradas' },
+    ],
   },
   {
     nome: 'Nossa Senhora de Lourdes',

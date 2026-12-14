@@ -64,7 +64,7 @@ export default async function TrabalhoPage({ params }: { params: Promise<{ slug:
     name: `Restauração: ${p.nome}`,
     dateCreated: `${p.ano}`,
     description: p.descricao,
-    image: [`${SITE}${p.antes.replace('.webp', '.jpg')}`, `${SITE}${p.depois.replace('.webp', '.jpg')}`],
+    image: [p.antes, p.depois, ...(p.fotos ?? []).map((f) => f.src)].map((src) => `${SITE}${src.replace('.webp', '.jpg')}`),
     url: `${SITE}/trabalhos/${slug}`,
     creator: { '@id': `${SITE}/#business` },
     inLanguage: 'pt-BR',
@@ -89,7 +89,7 @@ export default async function TrabalhoPage({ params }: { params: Promise<{ slug:
             <div>
               {p.comparar ? (
                 <>
-                  <CompareSlider antes={p.antes} depois={p.comparar} alt={p.nome} className="w-full max-w-[500px] mx-auto aspect-[3/4] rounded-xl shadow-xl" />
+                  <CompareSlider antes={p.compararAntes ?? p.antes} depois={p.comparar} alt={p.nome} className="w-full max-w-[500px] mx-auto aspect-[3/4] rounded-xl shadow-xl" />
                   <p className="text-center text-xs text-muted-foreground font-sans mt-2">Arraste a barra para comparar</p>
                 </>
               ) : (
@@ -147,6 +147,35 @@ export default async function TrabalhoPage({ params }: { params: Promise<{ slug:
               </div>
             </div>
           </div>
+
+          {p.fotos && p.fotos.length > 0 && (
+            <section className="mt-16" aria-labelledby="mais-fotos">
+              <h2 id="mais-fotos" className="font-display text-2xl md:text-3xl font-semibold text-navy tracking-tight mb-2">
+                Mais fotos do trabalho
+              </h2>
+              <div className="w-12 h-0.5 bg-[#C4973A] mb-6" />
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {[
+                  { src: p.antes, legenda: 'Antes' },
+                  { src: p.depois, legenda: 'Depois' },
+                  ...p.fotos,
+                ].map((f) => (
+                  <figure key={f.src}>
+                    <a href={f.src} target="_blank" rel="noopener noreferrer" className="block relative aspect-[3/4] rounded-xl overflow-hidden shadow-md group">
+                      <Image
+                        src={f.src}
+                        alt={`${p.nome} — ${f.legenda}`}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      />
+                    </a>
+                    <figcaption className="text-xs text-muted-foreground font-sans mt-2 leading-snug">{f.legenda}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="text-center mt-16">
             <Link href="/#galeria" className="inline-block px-8 py-3 border-2 border-[#C4973A] text-[#C4973A] rounded-full font-sans text-sm font-semibold hover:bg-[#C4973A] hover:text-white transition-colors">

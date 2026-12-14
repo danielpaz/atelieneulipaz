@@ -57,11 +57,14 @@ export default function GaleriaSection() {
   const [tipo, setTipo] = useState<'todos' | Tipo>('todos')
   const [decada, setDecada] = useState<Decada>('Todas')
   const [showAll, setShowAll] = useState(false)
-  const [destaque, setDestaque] = useState(0)
+  const [destaque, setDestaque] = useState(Math.max(0, comparaveis.findIndex((p) => p.destaque)))
   const [visor, setVisor] = useState<{ telas: Tela[]; i: number } | null>(null)
 
   const filtrados = useMemo(
-    () => projetos.filter((p) => (tipo === 'todos' || p.tipos?.includes(tipo)) && naDecada(p, decada)),
+    () =>
+      projetos
+        .filter((p) => (tipo === 'todos' || p.tipos?.includes(tipo)) && naDecada(p, decada))
+        .sort((a, b) => Number(!!b.destaque) - Number(!!a.destaque)),
     [tipo, decada],
   )
 
@@ -141,7 +144,7 @@ export default function GaleriaSection() {
         >
           <CompareSlider
             key={pd.comparar}
-            antes={pd.antes}
+            antes={pd.compararAntes ?? pd.antes}
             depois={pd.comparar!}
             alt={pd.nome}
             className="w-full aspect-[3/4] rounded-xl"
@@ -223,6 +226,11 @@ export default function GaleriaSection() {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>
                       Deslize para comparar
                     </button>
+                  )}
+                  {!grupo && p.destaque && (
+                    <span className="absolute z-10 bottom-9 left-1/2 -translate-x-1/2 bg-[#C4973A] text-white text-[10px] font-sans font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-md whitespace-nowrap">
+                      Destaque{p.fotos ? ` · ${p.fotos.length + 2} fotos` : ''}
+                    </span>
                   )}
                   {grupo && (
                     <span className="absolute z-10 top-2 left-1/2 -translate-x-1/2 bg-[#1E2D40]/90 text-white text-[11px] font-sans font-semibold px-3 py-1 rounded-full shadow-md whitespace-nowrap">
@@ -323,7 +331,7 @@ export default function GaleriaSection() {
                 <div className="relative w-full h-[68vh] flex justify-center">
                   <CompareSlider
                     key={tela.projeto.comparar}
-                    antes={tela.projeto.antes}
+                    antes={tela.projeto.compararAntes ?? tela.projeto.antes}
                     depois={tela.projeto.comparar!}
                     alt={tela.projeto.nome}
                     className="h-full aspect-[3/4] max-w-full rounded-lg"
