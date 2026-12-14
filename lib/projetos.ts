@@ -34,7 +34,7 @@ export const projetos: Projeto[] = [
     descricao:
       'Par de imagens em que Nossa Senhora ergue o Menino Jesus, sobre o globo. Cabeça do Menino perdida, véu quebrado nas costas, com abertura, e manto trincado e solto do globo. Reconstituição da cabeça do Menino e do véu, colagem e consolidação do manto e das trincas, limpeza e acabamento em branco.',
     antes: '/gallery/ns-menino-jesus-2026-antes.webp',
-    depois: '/gallery/ns-menino-jesus-2026-depois.webp',
+    depois: '/gallery/ns-menino-jesus-2026-depois-v2.webp',
     tipos: ['quebrada'],
   },
   {
