@@ -28,7 +28,7 @@ export const projetos: Projeto[] = [
     tipos: ['presepio'],
   },
   {
-    nome: 'Nossa Senhora com o Menino Jesus (par)',
+    nome: 'Nossa Senhora com o Menino Jesus',
     ano: 2026,
     mes: 'Dezembro',
     descricao:
