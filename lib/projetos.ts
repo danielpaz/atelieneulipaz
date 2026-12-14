@@ -116,7 +116,7 @@ export const projetos: Projeto[] = [
     nome: 'Nossa Senhora da França (par)',
     ano: 2026,
     descricao:
-      'Par de imagens de Nossa Senhora da França com danos: cabeça do Menino Jesus solta, globo quebrado, véu de Nossa Senhora quebrado nas costas, com abertura, e manto trincado e solto do globo. Colagem e reconstituição das partes, consolidação das trincas, limpeza e pintura em branco das duas imagens, com base dourada.',
+      'Par de imagens de Nossa Senhora da França. Em uma delas faltava a cabeça do Menino Jesus: foi feito um molde a partir da cabeça da outra imagem para reproduzi-la. Havia ainda globo quebrado, véu de Nossa Senhora quebrado nas costas, com abertura, e manto trincado e solto do globo. Colagem e reconstituição das partes, consolidação das trincas, limpeza e pintura em branco das duas imagens, com base dourada.',
     mes: 'Julho',
     antes: '/gallery/ns-franca-2026-antes.webp',
     depois: '/gallery/ns-franca-2026-depois.webp',
