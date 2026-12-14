@@ -28,6 +28,16 @@ export const projetos: Projeto[] = [
     tipos: ['presepio'],
   },
   {
+    nome: 'Nossa Senhora com o Menino Jesus (par)',
+    ano: 2026,
+    mes: 'Dezembro',
+    descricao:
+      'Par de imagens em que Nossa Senhora ergue o Menino Jesus, sobre o globo. Cabeça do Menino perdida, véu quebrado nas costas, com abertura, e manto trincado e solto do globo. Reconstituição da cabeça do Menino e do véu, colagem e consolidação do manto e das trincas, limpeza e acabamento em branco.',
+    antes: '/gallery/ns-menino-jesus-2026-antes.webp',
+    depois: '/gallery/ns-menino-jesus-2026-depois.webp',
+    tipos: ['quebrada'],
+  },
+  {
     nome: "Santa Joana d'Arc",
     ano: 2026,
     descricao:
@@ -465,7 +475,7 @@ export const projetos: Projeto[] = [
 
 /** Fotos restauradas (depois) usadas no fundo da hero — uma por dia. */
 // Só fotos recentes (2024+), com resolução boa para tela cheia; fica de fora a de baixa resolução.
-const foraDaHero = ['joana-darc-2026', 'ns-rosa-mistica-2026', 'presepio-2026'] // baixa resolução; topo da cabeça cortado na foto original
+const foraDaHero = ['joana-darc-2026', 'ns-rosa-mistica-2026', 'presepio-2026', 'ns-menino-jesus-2026'] // baixa resolução; topo da cabeça cortado na foto original
 export const heroImagens: { src: string; nome: string }[] = projetos
   .filter((p) => p.ano >= 2024 && !foraDaHero.some((k) => p.depois.includes(k)))
   .map((p) => ({ src: p.depois, nome: p.nome }))
